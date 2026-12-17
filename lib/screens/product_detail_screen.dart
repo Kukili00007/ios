@@ -146,8 +146,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       bottomNavigationBar: SafeArea(
         minimum: const EdgeInsets.all(16),
         child: FilledButton.icon(
-          onPressed: () {
-            context.read<CartProvider>().addProduct(product);
+          onPressed: () async {
+            await context.read<CartProvider>().addProduct(product);
+            if (!context.mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Добавлено в корзину')),
             );

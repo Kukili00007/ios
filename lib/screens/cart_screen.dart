@@ -18,7 +18,9 @@ class CartScreen extends StatelessWidget {
           if (cartProvider.items.isNotEmpty)
             IconButton(
               tooltip: 'Очистить корзину',
-              onPressed: () => context.read<CartProvider>().clear(),
+              onPressed: () async {
+                await context.read<CartProvider>().clear();
+              },
               icon: const Icon(Icons.delete_sweep_outlined),
             ),
         ],
@@ -62,14 +64,21 @@ class CartScreen extends StatelessWidget {
               final cartItem = cartProvider.items[index];
               return CartItemTile(
                 cartItem: cartItem,
-                onDecrease: () => context.read<CartProvider>().decreaseQuantity(
-                  cartItem.product.id,
-                ),
-                onIncrease: () =>
-                    context.read<CartProvider>().addProduct(cartItem.product),
-                onRemove: () => context.read<CartProvider>().removeProduct(
-                  cartItem.product.id,
-                ),
+                onDecrease: () async {
+                  await context.read<CartProvider>().decreaseQuantity(
+                    cartItem.product.id,
+                  );
+                },
+                onIncrease: () async {
+                  await context.read<CartProvider>().addProduct(
+                    cartItem.product,
+                  );
+                },
+                onRemove: () async {
+                  await context.read<CartProvider>().removeProduct(
+                    cartItem.product.id,
+                  );
+                },
               );
             },
           ),

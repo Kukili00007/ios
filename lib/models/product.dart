@@ -33,4 +33,17 @@ class Product {
       images: imageValues.whereType<String>().toList(),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'description': description,
+      'category': category,
+      'price': price,
+      'rating': rating,
+      'thumbnail': thumbnail,
+      'images': images,
+    };
+  }
 }
