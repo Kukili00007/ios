@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/product.dart';
+import '../providers/cart_provider.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -129,6 +131,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.all(16),
+        child: FilledButton.icon(
+          onPressed: () {
+            context.read<CartProvider>().addProduct(product);
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Добавлено в корзину')),
+            );
+          },
+          icon: const Icon(Icons.add_shopping_cart),
+          label: Text('В корзину • \$${product.price.toStringAsFixed(2)}'),
+        ),
       ),
     );
   }
