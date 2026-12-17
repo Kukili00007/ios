@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/product_provider.dart';
 import '../widgets/product_card.dart';
+import 'product_detail_screen.dart';
 
 class CatalogScreen extends StatelessWidget {
   const CatalogScreen({super.key});
@@ -74,10 +75,18 @@ class CatalogScreen extends StatelessWidget {
                   childAspectRatio: cardAspectRatio,
                 ),
                 itemCount: productProvider.products.length,
-                itemBuilder: (context, index) => ProductCard(
-                  product: productProvider.products[index],
-                  horizontalLayout: columnCount == 1,
-                ),
+                itemBuilder: (context, index) {
+                  final product = productProvider.products[index];
+                  return ProductCard(
+                    product: product,
+                    horizontalLayout: columnCount == 1,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ProductDetailScreen(product: product),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ),
