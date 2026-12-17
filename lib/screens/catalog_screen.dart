@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/product_provider.dart';
+import '../widgets/cart_button.dart';
 import '../widgets/product_card.dart';
+import 'cart_screen.dart';
 import 'product_detail_screen.dart';
 
 class CatalogScreen extends StatelessWidget {
@@ -13,7 +15,16 @@ class CatalogScreen extends StatelessWidget {
     final productProvider = context.watch<ProductProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Магазин DummyJSON')),
+      appBar: AppBar(
+        title: const Text('Магазин DummyJSON'),
+        actions: [
+          CartButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const CartScreen()),
+            ),
+          ),
+        ],
+      ),
       body: _buildBody(context, productProvider),
     );
   }

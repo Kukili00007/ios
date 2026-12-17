@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
+import '../widgets/cart_button.dart';
+import 'cart_screen.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key, required this.product});
@@ -36,7 +38,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final images = _galleryImages;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Детали товара')),
+      appBar: AppBar(
+        title: const Text('Детали товара'),
+        actions: [
+          CartButton(
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute<void>(builder: (_) => const CartScreen())),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -67,4 +67,9 @@ class CartProvider extends ChangeNotifier {
     );
     notifyListeners();
   }
+
+  void clear() {
+    _items = const [];
+    notifyListeners();
+  }
 }
