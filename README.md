@@ -47,10 +47,14 @@ flutter test
 
 ## Скриншоты
 
-Добавьте изображения экранов в папку `screenshots/`:
+### Каталог
 
-| Экран | Файл |
-|---|---|
-| Каталог | `screenshots/catalog.png` |
-| Детали товара | `screenshots/product-details.png` |
-| Корзина | `screenshots/cart.png` |
+![Каталог товаров](screenshots/catalog.jpg)
+
+### Детали товара
+
+![Детали товара](screenshots/product-details.jpg)
+
+### Корзина
+
+![Корзина с товарами](screenshots/cart.jpg)
