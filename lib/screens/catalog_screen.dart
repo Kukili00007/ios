@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/product_provider.dart';
-import '../providers/theme_provider.dart';
 import '../widgets/cart_button.dart';
 import '../widgets/product_card.dart';
+import '../widgets/theme_button.dart';
 import 'cart_screen.dart';
 import 'product_detail_screen.dart';
 
@@ -14,21 +14,12 @@ class CatalogScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productProvider = context.watch<ProductProvider>();
-    final isDarkMode = context.watch<ThemeProvider>().isDarkMode;
 
     return Scaffold(
       appBar: AppBar(
         title: const Text('Магазин DummyJSON'),
         actions: [
-          IconButton(
-            tooltip: isDarkMode ? 'Светлая тема' : 'Тёмная тема',
-            onPressed: () async {
-              await context.read<ThemeProvider>().toggleTheme();
-            },
-            icon: Icon(
-              isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
-            ),
-          ),
+          const ThemeButton(),
           CartButton(
             onPressed: () => Navigator.of(
               context,

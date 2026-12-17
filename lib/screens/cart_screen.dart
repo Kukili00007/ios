@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../providers/cart_provider.dart';
 import '../widgets/cart_item_tile.dart';
+import '../widgets/theme_button.dart';
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -15,6 +16,7 @@ class CartScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Корзина'),
         actions: [
+          const ThemeButton(),
           if (cartProvider.items.isNotEmpty)
             IconButton(
               tooltip: 'Очистить корзину',
