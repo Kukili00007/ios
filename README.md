@@ -1,17 +1,56 @@
-# dummyjson_shop
+# Магазин товаров DummyJSON
 
-A new Flutter project.
+Учебное мобильное приложение на Flutter. Каталог получает товары из [DummyJSON](https://dummyjson.com/products), а пользователь может открыть карточку товара и добавить его в корзину.
 
-## Getting Started
+## Возможности
 
-This project is a starting point for a Flutter application.
+- Каталог с загрузкой, сообщением об ошибке и повторным запросом.
+- Обновление каталога свайпом вниз.
+- Экран деталей товара с галереей изображений.
+- Корзина с изменением количества, удалением товаров и подсчётом суммы.
+- Переключение светлой и тёмной темы.
+- Сохранение корзины и темы между запусками приложения.
 
-A few resources to get you started if this is your first Flutter project:
+## Структура проекта
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- `lib/models/` — модели товара и позиции корзины, разбор JSON.
+- `lib/providers/` — состояние каталога, корзины и темы.
+- `lib/services/` — HTTP-запросы к DummyJSON.
+- `lib/screens/` — каталог, детали товара и корзина.
+- `lib/widgets/` — карточки товаров, элементы корзины и кнопки панели.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Зависимости
+
+- `http` — HTTP-запрос к DummyJSON.
+- `provider` — общее состояние приложения через `ChangeNotifier`.
+- `shared_preferences` — сохранение корзины и настройки темы на устройстве.
+
+Требуется Flutter SDK с Dart версии `3.13.2` или новее, согласно ограничению в `pubspec.yaml`.
+
+## Запуск
+
+В корне проекта выполните:
+
+```bash
+flutter pub get
+flutter run
+```
+
+Для iOS-сборки понадобится macOS с установленным Xcode. В Android-приложении разрешение на доступ к интернету уже добавлено.
+
+## Проверка кода
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Скриншоты
+
+Добавьте изображения экранов в папку `screenshots/`:
+
+| Экран | Файл |
+|---|---|
+| Каталог | `screenshots/catalog.png` |
+| Детали товара | `screenshots/product-details.png` |
+| Корзина | `screenshots/cart.png` |
